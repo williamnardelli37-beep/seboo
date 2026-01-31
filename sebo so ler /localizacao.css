@@ -1,0 +1,161 @@
+/* ==========================================================================
+   1. TRAVAS E RESET (IMPEDE O ARRASTE LATERAL)
+   ========================================================================== */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO (REPROPORCIONADO)
+   ========================================================================== */
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fdf5e6;
+    border-bottom: 2px solid brown;
+    padding: 1.5rem 5%; /* Padding dinâmico */
+}
+
+.titulo {
+    color: brown;
+    font-family: 'Times New Roman', Times, serif;
+    margin: 0;
+    font-size: clamp(1.2rem, 4vw, 1.8rem); /* Ajusta entre 1.2rem e 1.8rem conforme a tela */
+}
+
+.localidade {
+    color: #5d4037;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    font-style: italic;
+}
+
+/* ==========================================================================
+   3. CARDS DAS LOJAS (GOOGLE MAPS)
+   ========================================================================== */
+.container-lojas {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.teb {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #eee;
+}
+
+.teb-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.text-area span {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.loja-foto {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Formato cinema, ocupa menos espaço vertical */
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.loja-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.btn-google {
+    margin-top: auto;
+    background-color: #4285F4;
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* ==========================================================================
+   4. CARROSSEL DE VENDAS (AJUSTADO PARA NÃO OCUPAR A TELA TODA)
+   ========================================================================== */
+.venda {
+    color: #8b4513;
+    text-align: center;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    margin: 20px 0 10px;
+}
+
+.promo-container {
+    overflow: hidden;
+    width: 100%;
+    padding: 10px 0;
+    touch-action: pan-y;
+}
+
+.promo {
+    display: flex;
+    width: max-content;
+    gap: 15px;
+    animation: rolarInfinito 25s linear infinite;
+}
+
+.promo img {
+    /* No PC elas terão no máximo 180px, no Mobile diminuem */
+    width: clamp(100px, 25vw, 180px); 
+    height: auto; /* Mantém a proporção da capa do livro */
+    aspect-ratio: 2 / 3; 
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+@keyframes rolarInfinito {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   5. AJUSTES ESPECÍFICOS PARA TELEFONE (MOBILE)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .cabecalho {
+        flex-direction: column;
+        padding: 15px;
+        text-align: center;
+    }
+
+    .container-lojas {
+        flex-direction: column; /* Empilha os cards */
+        padding: 10px;
+    }
+
+    .teb {
+        margin-bottom: 10px;
+    }
+
+    .promo {
+        animation-duration: 15s; /* Mais rápido no celular por ter menos tela */
+    }
+}
